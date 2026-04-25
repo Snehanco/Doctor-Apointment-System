@@ -1,0 +1,40 @@
+import os
+from contextlib import asynccontextmanager
+
+import uvicorn
+from fastapi import FastAPI
+
+from app.api.routes.health import router as health_router
+from app.core.config import settings
+from app.core.logging import setup_logging
+from app.graph.builder import build_graph
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    setup_logging()
+    app.state.graph = build_graph()
+    yield
+
+
+app = FastAPI(
+    title=settings.app_name,
+    lifespan=lifespan,
+)
+
+app.include_router(health_router, prefix=settings.api_v1_prefix)
+
+
+def main() -> None:
+    host = "0.0.0.0"
+    port = int(os.getenv("PORT", "8000"))
+    uvicorn.run(
+        "main:app",
+        host=host,
+        port=port,
+        reload=True,
+    )
+
+
+if __name__ == "__main__":
+    main()
