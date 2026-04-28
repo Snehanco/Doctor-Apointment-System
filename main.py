@@ -5,6 +5,8 @@ import uvicorn
 from fastapi import FastAPI
 
 from app.api.routes.health import router as health_router
+from app.api.routes.appointments import router as appointments_router
+from app.api.routes.chat import router as chat_router
 from app.core.config import settings
 from app.core.logging import setup_logging
 from app.graph.builder import build_graph
@@ -23,6 +25,8 @@ app = FastAPI(
 )
 
 app.include_router(health_router, prefix=settings.api_v1_prefix)
+app.include_router(appointments_router, prefix=settings.api_v1_prefix)
+app.include_router(chat_router, prefix=settings.api_v1_prefix)
 
 
 def main() -> None:

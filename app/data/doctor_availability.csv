@@ -1,5 +1,9 @@
 appointment_id,patient_id,doctor_id,doctor_name,specialization,date,time,status,is_available
 A001,,D001,Dr. Ananya Sen,Cardiology,2026-04-27,10:00,available,True
-A002,,D002,Dr. Ravi Mehta,Dermatology,2026-04-27,11:00,available,True
-A003,,D003,Dr. Priya Nair,Orthopedics,2026-04-27,12:00,available,True
-A004,P1001,D001,Dr. Ananya Sen,Cardiology,2026-04-28,15:00,booked,False
+A002,P2001,D001,Dr. Ananya Sen,Cardiology,2026-04-27,11:00,booked,False
+A003,P1001,D001,Dr. Ananya Sen,Cardiology,2026-04-28,16:00,booked,False
+A004,,D002,Dr. Ravi Mehta,Dermatology,2026-04-27,11:00,available,True
+A005,,D002,Dr. Ravi Mehta,Dermatology,2026-04-28,14:00,available,True
+A006,,D003,Dr. Priya Nair,Orthopedics,2026-04-27,12:00,available,True
+A007,,D001,Dr. Ananya Sen,Cardiology,2026-04-29,15:00,available,True
+A008,P2001,D001,Dr. Ananya Sen,Cardiology,2026-04-28,16:00,booked,False
