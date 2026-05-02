@@ -8,3 +8,11 @@ class AppointmentState(TypedDict):
     payload: dict[str, Any]
     tool_result: Any
     response: Optional[str]
+    missing_fields: list[str]
+    awaiting_confirmation: bool
+    pending_action: Optional[str]
+    pending_payload: dict[str, Any]
+    confirmed: Optional[bool]
+    next_step: Optional[str]
+    session_context: dict[str, Any]
+    chat_history: list[dict[str, str]]
